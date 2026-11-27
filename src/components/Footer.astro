@@ -15,10 +15,7 @@ const [taglineLead, ...taglineRest] = siteConfig.tagline.split('. ');
       <span>{taglineLead}.</span>
       <em>{taglineRest.join('. ')}</em>
     </p>
-    <a class="footer__enquiry" href={withBase('/contact/')}>
-      <span>Ticket enquiries</span>
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9" /></svg>
-    </a>
+    <a class="footer__enquiry" href={withBase('/contact/')}>Ticket enquiries</a>
   </div>
 
   <div class="footer__grid">
@@ -37,8 +34,8 @@ const [taglineLead, ...taglineRest] = siteConfig.tagline.split('. ');
       <p class="footer__label">Stay connected</p>
       <ul>
         {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
-        <li><a href={withBase('/events/')}>Shows &amp; tickets ↗</a></li>
-        <li><a href={withBase('/contact/')}>Ticket enquiries ↗</a></li>
+        <li><a href={withBase('/events/')}>Shows &amp; tickets</a></li>
+        <li><a href={withBase('/contact/')}>Ticket enquiries</a></li>
         {socials.map((social) => <li><a href={social.url}>{social.label}</a></li>)}
       </ul>
     </div>
@@ -54,6 +51,6 @@ const [taglineLead, ...taglineRest] = siteConfig.tagline.split('. ');
     {legalNavigation.length > 0 && <nav aria-label="Legal">
       {legalNavigation.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
     </nav>}
-    <a class="footer__top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    <a class="footer__top" href="#main-content">Back to top</a>
   </div>
 </footer>

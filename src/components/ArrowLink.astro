@@ -13,7 +13,7 @@ const { href, variant = 'text', label } = Astro.props;
 
 <a class:list={['arrow-link', `arrow-link--${variant}`]} href={withBase(href)}>
   <span>{label}</span>
-  <svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="currentColor" aria-hidden="true">
-    <path d="M1 8h27M21 1l7 7-7 7" />
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5" />
   </svg>
 </a>

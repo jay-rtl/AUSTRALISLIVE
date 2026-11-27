@@ -65,25 +65,7 @@ export function initScrollReveals() {
       );
     });
 
-    // 4. Tour marquee band horizontal travel driven by vertical scroll.
-    document.querySelectorAll<HTMLElement>('[data-band]').forEach((band) => {
-      gsap.fromTo(
-        band,
-        { xPercent: 0 },
-        {
-          xPercent: -16,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: band.closest('[data-tour]') ?? band,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.7,
-          },
-        },
-      );
-    });
-
-    // 5. Cinematic image-mask reveals (tour poster & team portraits).
+    // 4. Cinematic image-mask reveals (tour poster & team portraits).
     document.querySelectorAll<HTMLElement>('[data-mask]').forEach((frame) => {
       const img = frame.querySelector<HTMLElement>('img');
       gsap.fromTo(

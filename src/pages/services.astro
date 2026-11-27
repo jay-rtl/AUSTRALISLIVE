@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { services } from '../data/services';
 import { withBase } from '../utils/paths';
-import ServiceIcon from '../components/ServiceIcon.astro';
 ---
 
 <BaseLayout
@@ -21,9 +20,9 @@ import ServiceIcon from '../components/ServiceIcon.astro';
   <section class="content-shell" aria-labelledby="services-list-title">
     <h2 class="sr-only" id="services-list-title">Services</h2>
     <ul class="service-list">
-      {services.map((service, index) => (
+      {services.map((service) => (
         <li>
-          <h2><ServiceIcon index={index} />{service.title}</h2>
+          <h2>{service.title}</h2>
           <p>{service.description}</p>
         </li>
       ))}

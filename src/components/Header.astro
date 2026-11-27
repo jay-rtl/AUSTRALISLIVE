@@ -27,10 +27,7 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
     </ul>
   </nav>
 
-  <a class="header-cta" href={withBase('/events/')}>
-    <span>Shows &amp; tickets</span>
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" /></svg>
-  </a>
+  <a class="header-cta" href={withBase('/events/')}>Shows &amp; tickets</a>
   <MobileMenu items={primaryNavigation} currentPath={currentPath} />
 </header>
 
@@ -44,7 +41,6 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
       const y = window.scrollY;
       const menuOpen = document.body.classList.contains('menu-open');
       header.classList.toggle('is-scrolled', y > 24);
-      // Hide on downward travel, return on any upward intent; never while focused or the menu is open.
       const goingDown = y > lastY + 4;
       const goingUp = y < lastY - 4;
       if (menuOpen || y < window.innerHeight * 0.6 || header.contains(document.activeElement)) {
