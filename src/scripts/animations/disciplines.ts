@@ -10,7 +10,7 @@ export function initDisciplinesGallery() {
   const panelImages = [...track.querySelectorAll<HTMLElement>('[data-panel-media] img')];
   const mm = gsap.matchMedia();
 
-  // Desktop: pinned vertical-to-horizontal scroll choreography.
+  // Desktop (>= 1024px): existing pinned vertical-to-horizontal choreography (unchanged).
   mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
     section.classList.add('is-pinned');
     viewport.scrollLeft = 0;
@@ -45,8 +45,39 @@ export function initDisciplinesGallery() {
     };
   });
 
-  // Touch / tablet / reduced motion: native horizontal swipe with progress indicator.
-  mm.add('(max-width: 1023px), (prefers-reduced-motion: reduce)', () => {
+  // Mobile & tablet (< 1024px): scroll-driven pinned horizontal gallery synchronized with vertical scroll.
+  mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+    section.classList.add('is-pinned');
+    viewport.scrollLeft = 0;
+
+    const getTravel = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${Math.max(Math.round(getTravel() * 0.85), Math.round(window.innerHeight * 0.7))}`,
+        scrub: 0.55,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    tl.to(track, { x: () => -getTravel(), ease: 'none' }, 0);
+
+    if (progress) {
+      tl.fromTo(progress, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
+    }
+
+    return () => {
+      section.classList.remove('is-pinned');
+      gsap.set([track, progress].filter(Boolean), { clearProps: 'all' });
+    };
+  });
+
+  // Reduced motion: no pinning or forced motion; native horizontal scroll with progress sync.
+  mm.add('(prefers-reduced-motion: reduce)', () => {
     section.classList.remove('is-pinned');
     if (!progress) return undefined;
 
