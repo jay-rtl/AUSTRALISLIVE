@@ -6,33 +6,54 @@ import { socials } from '../data/socials';
 import { withBase } from '../utils/paths';
 
 const year = new Date().getFullYear();
+const [taglineLead, ...taglineRest] = siteConfig.tagline.split('. ');
 ---
 
 <footer class="site-footer">
-  <div class="footer-brand">
-    <img src={withBase(siteConfig.logoPath)} alt="" width="1254" height="1254" loading="lazy" />
-    <p>{siteConfig.tagline}</p>
+  <div class="footer__lead">
+    <p class="footer__tagline">
+      <span>{taglineLead}.</span>
+      <em>{taglineRest.join('. ')}</em>
+    </p>
+    <a class="footer__enquiry" href={withBase('/contact/')}>
+      <span>Ticket enquiries</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9" /></svg>
+    </a>
   </div>
 
-  <div class="footer-column">
-    <p class="eyebrow">Explore</p>
-    <ul>
-      {primaryNavigation.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
-    </ul>
+  <div class="footer__grid">
+    <a class="footer__brand" href={withBase('/')} aria-label={`${siteConfig.brandDisplayName} home`}>
+      <img src={withBase(siteConfig.logoPath)} alt="" width="1254" height="1254" loading="lazy" decoding="async" />
+    </a>
+
+    <nav class="footer__col" aria-label="Footer navigation">
+      <p class="footer__label">Explore</p>
+      <ul>
+        {primaryNavigation.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <p class="footer__label">Stay connected</p>
+      <ul>
+        {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+        <li><a href={withBase('/events/')}>Shows &amp; tickets ↗</a></li>
+        <li><a href={withBase('/contact/')}>Ticket enquiries ↗</a></li>
+        {socials.map((social) => <li><a href={social.url}>{social.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer__col footer__col--meta">
+      <p class="footer__label">{siteConfig.brandDisplayName}</p>
+      <p>{siteConfig.brandDescriptor}</p>
+    </div>
   </div>
 
-  <div class="footer-column">
-    <p class="eyebrow">Stay connected</p>
-    {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-    <p><a href={withBase('/events/')}>Shows & tickets ↗</a></p>
-    <p><a href={withBase('/contact/')}>Ticket enquiries ↗</a></p>
-    {socials.length > 0 && <ul>{socials.map((social) => <li><a href={social.url}>{social.label}</a></li>)}</ul>}
-  </div>
-
-  <div class="footer-meta">
+  <div class="footer__meta">
     <p>© {year} AUSTRALIS LIVE. All rights reserved.</p>
     {legalNavigation.length > 0 && <nav aria-label="Legal">
       {legalNavigation.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
     </nav>}
+    <a class="footer__top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

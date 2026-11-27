@@ -1,18 +1,21 @@
 import { ScrollTrigger } from './core';
+import { initDisciplinesGallery } from './disciplines';
 import { initHeroMotion } from './hero';
 import { initIntro } from './intro';
 import { initScrollReveals } from './reveals';
-import { initServiceInteraction } from './services';
+import { initStagePreview } from './stage';
 
 export function initHomeExperience() {
   const cleanups = [
     initIntro(),
     initHeroMotion(),
     initScrollReveals(),
-    initServiceInteraction(),
+    initDisciplinesGallery(),
+    initStagePreview(),
   ];
 
   const refresh = () => ScrollTrigger.refresh();
+  document.fonts?.ready.then(refresh);
   window.addEventListener('load', refresh, { once: true });
 
   const cleanup = () => {

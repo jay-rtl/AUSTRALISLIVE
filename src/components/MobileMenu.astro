@@ -14,31 +14,34 @@ const localPath = currentPath.startsWith(base) ? currentPath.slice(base.length) 
 const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath.startsWith(href);
 ---
 
-<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
-  <span class="sr-only">Open navigation</span>
-  <span aria-hidden="true"></span>
-  <span aria-hidden="true"></span>
+<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation">
+  <span class="menu-toggle__label" aria-hidden="true">Menu</span>
+  <span class="sr-only">Open menu</span>
+  <svg class="menu-toggle__icon" width="26" height="10" viewBox="0 0 26 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 1h26M8 9h18" /></svg>
 </button>
 
-<div class="mobile-menu luxury-glass" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation" hidden>
+<div class="mobile-menu" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
   <div class="mobile-menu__controls">
-    <button class="menu-close" type="button" aria-label="Close navigation">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    <span class="mobile-menu__kicker" aria-hidden="true">{siteConfig.brandDisplayName}</span>
+    <button class="menu-close" type="button" aria-label="Close menu">
+      <span aria-hidden="true">Close</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg>
     </button>
   </div>
   <div class="mobile-menu__main">
     <nav aria-label="Mobile navigation">
       <ul>
         {items.map((item, index) => (
-          <li>
+          <li style={`--menu-index: ${index}`}>
             <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined} style={`--menu-index: ${index}`}>
-              {item.label}
+              <span class="mobile-menu__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item.label}</span>
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <a class="mobile-menu__cta" href={withBase('/events/')}>Shows & tickets <span aria-hidden="true">↗</span></a>
+    <a class="mobile-menu__cta" href={withBase('/events/')}>Shows &amp; tickets <span aria-hidden="true">↗</span></a>
   </div>
   <div class="mobile-menu__footer">
     <span>{siteConfig.brandDisplayName}</span>
@@ -53,7 +56,7 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
     if (!toggle || !menu || toggle.dataset.ready === 'true') return;
 
     toggle.dataset.ready = 'true';
-    // Keep the viewport overlay outside the animated, filtered header.
+    // Keep the viewport overlay outside the animated, transformed header.
     document.body.append(menu);
     const close = menu.querySelector<HTMLButtonElement>('.menu-close')!;
     const label = toggle.querySelector<HTMLElement>('.sr-only');
@@ -68,9 +71,9 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
       const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
       if (open && !wasOpen) previousY = window.scrollY;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('menu-open', open);
-      if (label) label.textContent = open ? 'Close navigation' : 'Open navigation';
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
       if (open) {
         document.body.style.top = `-${previousY}px`;
         background.forEach((element) => { element.inert = true; });
